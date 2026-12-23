@@ -5,7 +5,7 @@ import { TestimonialsCarousel } from "./TestimonialsCarousel";
 import { Label } from "./ui";
 import { Watermark } from "./Watermark";
 
-/** Section avis clients. Masquée en production tant qu'il ne reste que des emplacements à compléter. */
+/** Section avis clients. */
 export function Testimonials({ service }: { service?: string }) {
   const real = testimonials.filter((t) => !t.placeholder);
   let items = isIndexable ? real : testimonials;

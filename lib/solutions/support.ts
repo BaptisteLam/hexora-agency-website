@@ -1,0 +1,430 @@
+import type { Solution } from "../solutions";
+
+/** [À relire] Cas d'usage : pilotage, circuits internes et fonctions support */
+export const supportSolutions: Solution[] = [
+  {
+    slug: "tableau-de-bord-pilotage",
+    name: "Tableau de bord de pilotage",
+    short: "Tableau de bord",
+    family: "Pilotage & fonctions support",
+    service: "applications-web",
+    screen: "hero",
+    headline: "Des indicateurs fiables, à jour, que chacun lit de la même façon.",
+    intro:
+      "Ventes, production, service, finances : un tableau de bord intégré qui réunit les données de vos outils, calcule les indicateurs selon des définitions partagées et permet d’agir directement depuis l’écran.",
+    signs: [
+      "Le reporting mensuel est assemblé à la main à partir de plusieurs exports.",
+      "Deux services présentent des chiffres différents pour le même indicateur.",
+      "Les chiffres arrivent trop tard pour corriger la trajectoire.",
+      "Les tableaux existants montrent un problème sans permettre d’agir.",
+    ],
+    features: [
+      { title: "Données consolidées", text: "ERP, CRM, comptabilité et outils métier réunis et rafraîchis automatiquement." },
+      { title: "Définitions partagées", text: "Chaque indicateur a une définition écrite et un calcul unique, documenté." },
+      { title: "Vues par rôle", text: "Direction, managers et équipes voient les indicateurs qui les concernent, au bon niveau de détail." },
+      { title: "Alertes", text: "Seuils et tendances surveillés, avec notification au responsable concerné." },
+      { title: "Du chiffre à l’action", text: "Accès au détail d’un écart et aux actions correspondantes dans l’application métier." },
+      { title: "Historique", text: "Évolution dans le temps et comparaison entre périodes, sites ou équipes." },
+    ],
+    data: ["Sources de données", "Indicateurs et définitions", "Objectifs et seuils", "Périmètres (sites, équipes)", "Alertes", "Historique"],
+    firstRelease: [
+      "Cinq à dix indicateurs clés définis avec la direction",
+      "Connexion automatique aux deux ou trois sources principales",
+      "Alertes sur les seuils critiques",
+    ],
+    integrations: ["sage", "pennylane", "hubspot", "salesforce", "microsoft-365"],
+    sectors: [
+      { sector: "distribution-negoce", text: "Ventes, marges et taux de service par agence, consolidés chaque jour." },
+      { sector: "industrie", text: "Performance de l’atelier, retards et qualité, du poste jusqu’à la direction." },
+      { sector: "services-b2b", text: "Taux d’occupation, rentabilité des missions et carnet de commandes." },
+      { sector: "sante-medico-social", text: "Activité et indicateurs de qualité suivis par établissement." },
+    ],
+    guides: ["tableau-de-bord-pilotage-kpi", "power-bi-ou-tableau-de-bord-integre", "entrepot-de-donnees-pme", "qualite-des-donnees"],
+    related: ["suivi-de-production", "application-suivi-des-temps", "migration-access-application-web"],
+    faq: [
+      {
+        q: "Pourquoi un tableau de bord intégré plutôt que Power BI ?",
+        a: "Un outil de BI convient bien à l’analyse. Un tableau de bord intégré se justifie quand les indicateurs doivent déclencher des actions dans vos outils ou être ouverts à des utilisateurs nombreux ou externes.",
+      },
+      {
+        q: "Faut-il un entrepôt de données ?",
+        a: "Pas toujours. Pour quelques sources, une consolidation simple suffit ; un entrepôt devient utile quand les sources et l’historique se multiplient.",
+      },
+      {
+        q: "À quelle fréquence les données sont-elles mises à jour ?",
+        a: "Selon le besoin : en temps réel pour l’opérationnel, quotidiennement pour la plupart des indicateurs de gestion.",
+      },
+    ],
+  },
+  {
+    slug: "workflow-validation-demandes",
+    name: "Application de workflow et de validation",
+    short: "Workflows de validation",
+    family: "Pilotage & fonctions support",
+    service: "intranet-extranet",
+    screen: "intranet",
+    headline: "Des demandes internes traitées dans un circuit clair et traçable.",
+    intro:
+      "Congés, notes de frais, demandes de matériel, accès informatiques, dérogations : une application qui remplace les e-mails et les formulaires papier par des circuits de validation suivis.",
+    signs: [
+      "Les demandes internes passent par e-mail et personne ne sait où elles en sont.",
+      "Les validations bloquent quand un responsable est absent.",
+      "Les formulaires existent en plusieurs versions selon les services.",
+      "Il est impossible de prouver qui a validé quoi et quand.",
+    ],
+    features: [
+      { title: "Formulaires sur mesure", text: "Un formulaire par type de demande, avec contrôles et pièces jointes." },
+      { title: "Circuits paramétrables", text: "Étapes, conditions et validateurs selon le montant, le service ou le type de demande." },
+      { title: "Délégations", text: "Remplacement automatique d’un validateur absent, sans blocage du circuit." },
+      { title: "Suivi par le demandeur", text: "Statut visible à chaque étape, notification à la décision." },
+      { title: "Traçabilité", text: "Historique horodaté des actions, consultable lors d’un audit." },
+      { title: "Actions automatiques", text: "Une demande validée déclenche la suite : création de compte, commande, écriture." },
+    ],
+    data: ["Types de demandes", "Formulaires", "Circuits et étapes", "Validateurs et délégations", "Demandes et décisions", "Historique"],
+    firstRelease: [
+      "Deux ou trois circuits les plus fréquents",
+      "Validation depuis l’e-mail ou le mobile",
+      "Tableau de suivi des demandes en cours",
+    ],
+    integrations: ["microsoft-365", "sage", "pennylane"],
+    sectors: [
+      { sector: "services-b2b", text: "Demandes internes d’un cabinet multi-sites : achats, recrutements, accès." },
+      { sector: "sante-medico-social", text: "Circuits entre établissements et siège, avec traçabilité des décisions." },
+      { sector: "industrie", text: "Dérogations qualité et demandes de modification techniques validées par les bons responsables." },
+    ],
+    guides: ["workflow-validation-demandes", "digitaliser-processus-papier", "intranet-collaborateurs-2026"],
+    related: ["gestion-des-achats", "gestion-documentaire", "entretiens-annuels-rh"],
+    faq: [
+      {
+        q: "Les circuits peuvent-ils être modifiés sans développement ?",
+        a: "Oui pour les validateurs, les seuils et l’ordre des étapes, depuis une interface d’administration. Un nouveau type de demande avec une logique particulière demande un petit développement.",
+      },
+      {
+        q: "Peut-on valider depuis Teams ou Outlook ?",
+        a: "Oui. Les demandes peuvent être approuvées depuis une notification Microsoft 365, sans ouvrir l’application.",
+      },
+      {
+        q: "Pourquoi ne pas utiliser les outils de workflow de Microsoft 365 ?",
+        a: "Ils conviennent aux circuits simples. Le sur-mesure se justifie quand les circuits sont nombreux, liés à vos données métier ou doivent rester maintenables dans le temps.",
+      },
+    ],
+  },
+  {
+    slug: "gestion-documentaire",
+    name: "Application de gestion documentaire",
+    short: "Gestion documentaire",
+    family: "Pilotage & fonctions support",
+    service: "intranet-extranet",
+    screen: "intranet",
+    headline: "Le bon document, dans sa bonne version, trouvé en quelques secondes.",
+    intro:
+      "Classement par métadonnées, versions, circuits de relecture, diffusion contrôlée et recherche dans le contenu : une gestion documentaire construite autour de vos types de documents et de vos règles.",
+    signs: [
+      "Plusieurs versions d’une même procédure circulent en même temps.",
+      "Les documents sont classés selon la logique de chacun dans des dossiers partagés.",
+      "Rien ne garantit que les équipes ont lu la dernière version d’une consigne.",
+      "Retrouver un document ancien demande de demander à un collègue.",
+    ],
+    features: [
+      { title: "Classement par métadonnées", text: "Type, client, site, produit : chaque document est retrouvé par ses caractéristiques, pas par son dossier." },
+      { title: "Versions et approbation", text: "Rédaction, relecture, approbation et publication, avec archivage des versions précédentes." },
+      { title: "Diffusion et prise de connaissance", text: "Diffusion ciblée et accusé de lecture pour les documents importants." },
+      { title: "Recherche plein texte", text: "Recherche dans le contenu des documents, y compris des PDF numérisés." },
+      { title: "Droits d’accès", text: "Accès définis par profil, service ou dossier, y compris pour des externes." },
+      { title: "Durées de conservation", text: "Règles d’archivage et de suppression selon le type de document." },
+    ],
+    data: ["Documents et versions", "Types et métadonnées", "Circuits d’approbation", "Diffusions et accusés de lecture", "Droits", "Règles de conservation"],
+    firstRelease: [
+      "Référentiel des documents qualité ou procédures",
+      "Circuit de relecture et d’approbation",
+      "Recherche par métadonnées et plein texte",
+    ],
+    integrations: ["microsoft-365"],
+    sectors: [
+      { sector: "industrie", text: "Documents qualité, instructions de poste et plans, dans leur version applicable." },
+      { sector: "sante-medico-social", text: "Protocoles et procédures diffusés aux équipes, avec preuve de prise de connaissance." },
+      { sector: "services-b2b", text: "Modèles, livrables et documentation des missions, classés par client." },
+    ],
+    guides: ["gestion-documentaire-sur-mesure", "rag-ia-documents-internes", "documentation-application-utile"],
+    related: ["base-de-connaissances-ia", "qualite-non-conformites", "workflow-validation-demandes"],
+    faq: [
+      {
+        q: "Peut-on garder nos documents dans SharePoint ?",
+        a: "Oui. L’application peut s’appuyer sur SharePoint pour le stockage et ajouter par-dessus les métadonnées, circuits et vues propres à votre métier.",
+      },
+      {
+        q: "Peut-on interroger nos documents avec l’IA ?",
+        a: "Oui. Un assistant peut répondre à partir de vos documents en citant ses sources, en respectant les droits d’accès de chaque utilisateur.",
+      },
+      {
+        q: "Comment se passe la reprise des documents existants ?",
+        a: "Les documents sont importés avec des métadonnées déduites de leur emplacement et de leur contenu, puis vérifiées par échantillonnage.",
+      },
+    ],
+  },
+  {
+    slug: "gestion-des-contrats",
+    name: "Application de gestion des contrats",
+    short: "Gestion des contrats",
+    family: "Pilotage & fonctions support",
+    service: "applications-web",
+    screen: "intranet",
+    headline: "Plus aucune échéance ni reconduction tacite manquée.",
+    intro:
+      "Contrats clients, fournisseurs, baux, maintenance et assurances : une application qui centralise les contrats, extrait leurs dates clés et prévient les bonnes personnes avant chaque échéance.",
+    signs: [
+      "Un contrat a déjà été reconduit tacitement faute d’avoir été dénoncé à temps.",
+      "Les contrats sont dispersés entre la direction, les achats et les services.",
+      "Personne ne sait rapidement quels contrats lient l’entreprise à un fournisseur.",
+      "Les révisions de prix prévues aux contrats ne sont pas appliquées.",
+    ],
+    features: [
+      { title: "Référentiel des contrats", text: "Contrats et avenants centralisés, avec parties, objet, montants et responsables." },
+      { title: "Dates clés", text: "Échéances, préavis, reconductions et révisions calculés automatiquement." },
+      { title: "Alertes", text: "Rappel au responsable avant la date limite de dénonciation ou de renégociation." },
+      { title: "Extraction assistée", text: "Dates et clauses principales proposées automatiquement à partir du PDF, validées par une personne." },
+      { title: "Circuit de signature", text: "Validation interne puis signature électronique des nouveaux contrats." },
+      { title: "Vue par tiers", text: "Tous les contrats, montants et échéances d’un client ou d’un fournisseur." },
+    ],
+    data: ["Contrats et avenants", "Tiers", "Dates clés et préavis", "Clauses principales", "Responsables", "Documents signés"],
+    firstRelease: [
+      "Reprise des contrats existants avec leurs dates clés",
+      "Alertes avant échéance et préavis",
+      "Vue des contrats par tiers",
+    ],
+    integrations: ["microsoft-365", "yousign", "pennylane", "salesforce"],
+    sectors: [
+      { sector: "services-b2b", text: "Contrats clients récurrents, avec révisions de prix et renouvellements." },
+      { sector: "immobilier", text: "Baux commerciaux, contrats de maintenance et d’assurance par immeuble." },
+      { sector: "sante-medico-social", text: "Conventions, contrats de prestations et de maintenance par établissement." },
+    ],
+    guides: ["gestion-des-contrats-echeances", "signature-electronique-application-metier", "ia-extraction-documents"],
+    related: ["gestion-documentaire", "extraction-documents-ia", "gestion-des-achats"],
+    faq: [
+      {
+        q: "L’IA peut-elle lire nos contrats existants ?",
+        a: "Elle peut proposer les dates et clauses principales à partir des PDF. Une personne valide toujours les informations avant qu’elles ne déclenchent des alertes.",
+      },
+      {
+        q: "Peut-on signer électroniquement depuis l’application ?",
+        a: "Oui, en connectant un service de signature électronique : le contrat signé est automatiquement archivé avec ses preuves.",
+      },
+      {
+        q: "Qui reçoit les alertes ?",
+        a: "Le responsable du contrat, avec copie possible à la direction ou aux achats selon le montant et le type de contrat.",
+      },
+    ],
+  },
+  {
+    slug: "application-suivi-des-temps",
+    name: "Application de suivi des temps",
+    short: "Suivi des temps",
+    family: "Pilotage & fonctions support",
+    service: "applications-web",
+    screen: "hero",
+    headline: "Des temps saisis facilement, et enfin exploités.",
+    intro:
+      "Temps par projet, client ou chantier, validation par les managers, export vers la paie et la facturation : une application de suivi des temps simple pour ceux qui saisissent, utile pour ceux qui pilotent.",
+    signs: [
+      "Les feuilles de temps sont remplies en fin de mois, de mémoire.",
+      "La rentabilité réelle d’un projet ou d’un client est inconnue.",
+      "Les heures facturables sont oubliées dans la facture.",
+      "La consolidation des temps pour la paie prend plusieurs jours.",
+    ],
+    features: [
+      { title: "Saisie rapide", text: "Saisie quotidienne en quelques secondes, sur ordinateur ou mobile, avec suggestions issues du planning." },
+      { title: "Imputations", text: "Projets, clients, chantiers, tâches et activités internes selon votre structure analytique." },
+      { title: "Validation", text: "Contrôle et validation des temps par le manager, avec relance des retardataires." },
+      { title: "Rentabilité", text: "Temps valorisés comparés au budget et au facturé, par projet et par client." },
+      { title: "Facturation", text: "Temps facturables transmis à la facturation avec leur détail." },
+      { title: "Export paie", text: "Heures, astreintes et absences préparées pour la paie." },
+    ],
+    data: ["Collaborateurs", "Projets, clients ou chantiers", "Activités", "Temps saisis", "Validations", "Budgets"],
+    firstRelease: [
+      "Saisie des temps par projet sur ordinateur et mobile",
+      "Validation par le manager",
+      "Comparaison temps passé et budget",
+    ],
+    integrations: ["pennylane", "sage", "cegid", "microsoft-365"],
+    sectors: [
+      { sector: "services-b2b", text: "Temps des consultants imputés aux missions, base de la facturation au temps passé." },
+      { sector: "btp", text: "Pointage des équipes par chantier, pour la paie et le suivi des coûts." },
+      { sector: "industrie", text: "Temps des services support et des projets d’industrialisation." },
+    ],
+    guides: ["suivi-des-temps-application", "services-b2b-cabinet-outil-interne", "remplacer-excel-par-une-application"],
+    related: ["gestion-de-projets-clients", "planification-des-ressources", "tableau-de-bord-pilotage"],
+    faq: [
+      {
+        q: "L’application respecte-t-elle les obligations de décompte du temps de travail ?",
+        a: "Elle peut enregistrer les heures de travail selon les règles de votre convention et de vos accords ; ces règles sont définies avec vos ressources humaines.",
+      },
+      {
+        q: "Peut-on préremplir les temps à partir du planning ?",
+        a: "Oui. Les missions planifiées sont proposées à la saisie, le collaborateur n’a plus qu’à confirmer ou corriger.",
+      },
+      {
+        q: "Les temps peuvent-ils partir vers notre outil de paie ?",
+        a: "Oui, par export au format attendu ou par API selon l’outil de paie utilisé.",
+      },
+    ],
+  },
+  {
+    slug: "entretiens-annuels-rh",
+    name: "Application RH d’entretiens et de compétences",
+    short: "Entretiens & compétences",
+    family: "Pilotage & fonctions support",
+    service: "intranet-extranet",
+    screen: "intranet",
+    headline: "Des entretiens préparés, réalisés et suivis dans un même outil.",
+    intro:
+      "Entretiens annuels et professionnels, compétences, habilitations et formations : une application RH conçue autour de vos référentiels, qui garantit le respect des échéances et rend les données exploitables.",
+    signs: [
+      "Les comptes rendus d’entretien sont des documents Word dispersés.",
+      "Le suivi des entretiens professionnels obligatoires repose sur un tableur.",
+      "Les habilitations arrivent à échéance sans que le manager soit prévenu.",
+      "Les besoins de formation exprimés en entretien ne sont jamais consolidés.",
+    ],
+    features: [
+      { title: "Campagnes d’entretiens", text: "Lancement, relances et suivi de l’avancement par service." },
+      { title: "Formulaires adaptés", text: "Trames différentes selon le type d’entretien, le métier ou le statut." },
+      { title: "Référentiel de compétences", text: "Compétences par métier, niveaux évalués et écarts identifiés." },
+      { title: "Habilitations", text: "Habilitations et certifications suivies, avec alertes avant expiration." },
+      { title: "Besoins de formation", text: "Demandes consolidées pour construire le plan de développement des compétences." },
+      { title: "Échéances légales", text: "Suivi des entretiens professionnels et de leur récapitulatif." },
+    ],
+    data: ["Collaborateurs et managers", "Campagnes et entretiens", "Compétences et niveaux", "Habilitations", "Besoins de formation", "Objectifs"],
+    firstRelease: [
+      "Campagne d’entretiens annuels avec formulaires en ligne",
+      "Suivi de l’avancement par service",
+      "Consolidation des besoins de formation",
+    ],
+    integrations: ["microsoft-365", "sage", "cegid"],
+    sectors: [
+      { sector: "industrie", text: "Matrice de polyvalence et habilitations au poste, reliées à la planification." },
+      { sector: "btp", text: "Habilitations et certificats exigés sur chantier, suivis par compagnon." },
+      { sector: "sante-medico-social", text: "Compétences et formations obligatoires des équipes soignantes et éducatives." },
+    ],
+    guides: ["entretiens-rh-digitaliser", "rgpd-application-metier", "gestion-des-droits-roles"],
+    related: ["gestion-de-la-formation", "gestion-des-candidatures", "workflow-validation-demandes"],
+    faq: [
+      {
+        q: "Qui voit le contenu des entretiens ?",
+        a: "Le collaborateur, son manager et les ressources humaines, selon des droits définis avec vous. Les accès sont journalisés.",
+      },
+      {
+        q: "Peut-on reprendre les données de notre outil de paie ?",
+        a: "Oui. Collaborateurs, postes et rattachements hiérarchiques peuvent être synchronisés depuis votre outil de paie ou votre SIRH.",
+      },
+      {
+        q: "L’application gère-t-elle l’entretien professionnel obligatoire ?",
+        a: "Oui. Elle suit les échéances, conserve les comptes rendus et prépare l’état récapitulatif prévu par le Code du travail.",
+      },
+    ],
+  },
+  {
+    slug: "extraction-documents-ia",
+    name: "Traitement automatique des documents par IA",
+    short: "Lecture de documents par IA",
+    family: "Pilotage & fonctions support",
+    service: "integrations-api",
+    screen: "api",
+    headline: "Les documents entrants lus, contrôlés et intégrés sans ressaisie.",
+    intro:
+      "Bons de commande, factures, bons de livraison, formulaires : une chaîne de traitement qui extrait les informations des documents reçus, les contrôle et les intègre dans vos outils, avec une validation humaine là où elle compte.",
+    signs: [
+      "Une partie des équipes passe ses journées à recopier des documents PDF dans l’ERP.",
+      "Les erreurs de ressaisie sont découvertes à la livraison ou à la facturation.",
+      "Les pics de documents créent des retards de traitement.",
+      "Les formats changent d’un client ou d’un fournisseur à l’autre.",
+    ],
+    features: [
+      { title: "Réception centralisée", text: "Documents reçus par e-mail, portail ou numérisation, réunis dans une file unique." },
+      { title: "Extraction des données", text: "En-têtes et lignes extraits par un modèle d’IA, quelle que soit la mise en page." },
+      { title: "Contrôles métier", text: "Vérification des références, prix, quantités et totaux par rapport à vos données." },
+      { title: "Validation humaine", text: "Les cas douteux sont présentés côte à côte avec le document pour correction rapide." },
+      { title: "Intégration", text: "Création de la commande, de la facture ou du dossier dans l’outil cible." },
+      { title: "Amélioration continue", text: "Les corrections servent à mesurer et à améliorer la qualité d’extraction." },
+    ],
+    data: ["Documents reçus", "Champs extraits", "Règles de contrôle", "Référentiels (articles, tiers)", "Corrections", "Pièces créées"],
+    firstRelease: [
+      "Un type de document prioritaire, par exemple les commandes clients",
+      "Contrôles sur les références et les prix",
+      "Écran de validation des cas douteux",
+    ],
+    integrations: ["sage", "sap-business-one", "pennylane", "microsoft-365"],
+    sectors: [
+      { sector: "distribution-negoce", text: "Commandes clients reçues par e-mail en PDF, intégrées directement dans l’ERP." },
+      { sector: "logistique-transport", text: "Bons de livraison et lettres de voiture numérisés et rattachés aux expéditions." },
+      { sector: "services-b2b", text: "Pièces justificatives et formulaires clients traités pour les dossiers." },
+    ],
+    guides: ["ia-extraction-documents", "automatiser-les-ressaisies", "ia-et-rgpd", "maitriser-couts-ia"],
+    related: ["gestion-des-contrats", "gestion-documentaire", "gestion-des-achats"],
+    faq: [
+      {
+        q: "Les documents sont-ils envoyés à un service d’IA externe ?",
+        a: "Cela dépend de la solution retenue. Nous privilégions des fournisseurs hébergés en Europe, sans réutilisation de vos données pour l’entraînement, et le choix est fait avec vous selon la sensibilité des documents.",
+      },
+      {
+        q: "Que se passe-t-il quand l’IA se trompe ?",
+        a: "Les contrôles métier détectent les incohérences et envoient le document en validation humaine avant toute intégration.",
+      },
+      {
+        q: "Faut-il une grande quantité de documents pour commencer ?",
+        a: "Non. Les modèles actuels lisent des documents variés sans entraînement spécifique ; un échantillon représentatif suffit pour tester et régler les contrôles.",
+      },
+    ],
+  },
+  {
+    slug: "migration-access-application-web",
+    name: "Migration d’une base Access vers une application web",
+    short: "Remplacer Access",
+    family: "Pilotage & fonctions support",
+    service: "applications-web",
+    screen: "hero",
+    headline: "Votre base Access devenue une application web fiable et partagée.",
+    intro:
+      "Formulaires, requêtes, états et macros : nous reprenons la logique de votre base Access ou de vos tableurs critiques pour en faire une application web multi-utilisateurs, sécurisée et maintenable, sans perdre l’historique.",
+    signs: [
+      "Une base Access critique ne fonctionne que sur un poste ou un partage réseau.",
+      "La personne qui l’a construite est partie ou va partir.",
+      "Les accès simultanés corrompent la base ou la ralentissent.",
+      "Les équipes à distance ou sur le terrain ne peuvent pas l’utiliser.",
+    ],
+    features: [
+      { title: "Inventaire de l’existant", text: "Tables, requêtes, formulaires, états et macros analysés pour comprendre les règles réellement utilisées." },
+      { title: "Modèle de données assaini", text: "Structure revue, doublons et incohérences traités avant la reprise." },
+      { title: "Écrans repensés", text: "Les formulaires reproduits dans leur logique, simplifiés dans leur usage." },
+      { title: "Accès partout", text: "Navigateur, mobile, multi-utilisateurs, avec droits par profil." },
+      { title: "États et exports", text: "Les états imprimés et exports utilisés au quotidien restitués à l’identique ou améliorés." },
+      { title: "Bascule sans perte", text: "Migration testée sur des copies, puis bascule planifiée avec l’historique complet." },
+    ],
+    data: ["Tables et relations Access", "Requêtes et règles de calcul", "Formulaires et états", "Utilisateurs et droits", "Historique des données", "Exports"],
+    firstRelease: [
+      "Reprise des données et des écrans les plus utilisés",
+      "Accès multi-utilisateurs sécurisé",
+      "États et exports indispensables",
+    ],
+    integrations: ["microsoft-365", "sage"],
+    sectors: [
+      { sector: "industrie", text: "Bases de suivi qualité, d’outillage ou de devis construites au fil des années." },
+      { sector: "services-b2b", text: "Bases de dossiers clients ou de suivi d’activité devenues critiques." },
+      { sector: "sante-medico-social", text: "Bases de suivi d’activité ou de bénéficiaires à sécuriser et partager entre sites." },
+    ],
+    guides: ["migrer-base-access-application-web", "remplacer-excel-par-une-application", "migration-de-donnees-checklist", "moderniser-application-historique"],
+    related: ["tableau-de-bord-pilotage", "workflow-validation-demandes", "gestion-documentaire"],
+    faq: [
+      {
+        q: "Peut-on conserver toutes nos données historiques ?",
+        a: "Oui. Les données sont migrées intégralement, après nettoyage, et des contrôles de cohérence comparent l’ancienne et la nouvelle base.",
+      },
+      {
+        q: "Faut-il arrêter Access pendant la migration ?",
+        a: "Non. Access reste utilisé jusqu’à la bascule ; une dernière reprise des données est faite juste avant la mise en service.",
+      },
+      {
+        q: "Nos utilisateurs vont-ils retrouver leurs habitudes ?",
+        a: "Les écrans reprennent la logique connue tout en simplifiant ce qui posait problème. Les utilisateurs clés testent l’application avant la bascule.",
+      },
+    ],
+  },
+];

@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+/* Design tokens — voir la direction artistique Hexora (couleur, typo, forme). */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-paper: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-line: #e4e4e0;
+  --color-muted: #6b6b66;
+  --color-cobalt: #3a3aff;
+  --color-cobalt-soft: #e9e9ff;
+  --color-cobalt-ink: #2424cc;
+
+  /* Variantes sur fond Ink */
+  --color-cobalt-light: #8a8aff;
+  --color-line-dark: #2a2a2e;
+  --color-muted-dark: #a8a8a2;
+
+  --color-success: #1f7a4d;
+  --color-success-soft: #e3f2ea;
+  --color-error: #c2362b;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-field: 6px;
+  --radius-card: 12px;
+
+  --ease-hexora: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-fade-up: fade-up 600ms var(--ease-hexora) both;
+  /* Entrée du contenu au-dessus de la ligne de flottaison : translation seule (l'opacité 0 retarderait le LCP) */
+  --animate-rise: rise 600ms var(--ease-hexora) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Label mono : numérotation, métadonnées */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Contenu Markdown (études de cas, articles) */
+@layer components {
+  .prose-hexora {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+  .prose-hexora > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-hexora h2 {
+    margin-top: 2.5em;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+  .prose-hexora h3 {
+    margin-top: 2em;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .prose-hexora p,
+  .prose-hexora li {
+    color: #3f3f3b;
+  }
+  .prose-hexora ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-hexora ul li {
+    position: relative;
+    padding-left: 1.5em;
+  }
+  .prose-hexora ul li + li {
+    margin-top: 0.5em;
+  }
+  .prose-hexora ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 8px;
+    height: 1px;
+    background: var(--color-ink);
+  }
+  .prose-hexora a {
+    color: var(--color-cobalt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-hexora strong {
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .prose-hexora blockquote {
+    border-top: 1px solid var(--color-ink);
+    padding-top: 1.5em;
+    font-size: 24px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .prose-hexora ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .prose-hexora ol li + li {
+    margin-top: 0.5em;
+  }
+  .prose-hexora ol li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--color-cobalt);
+  }
+  .prose-hexora h2,
+  .prose-hexora h3 {
+    scroll-margin-top: 7rem;
+  }
+  .prose-hexora figure {
+    margin-block: 2.5em;
+  }
+  .prose-hexora figure img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+  }
+  .prose-hexora figcaption {
+    margin-top: 0.75em;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .prose-hexora table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .prose-hexora th,
+  .prose-hexora td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75em 1em 0.75em 0;
+    text-align: left;
+    vertical-align: top;
+    min-width: 140px;
+  }
+  .prose-hexora th {
+    border-bottom-color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .prose-hexora hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin-block: 3em;
+  }
+  .prose-hexora blockquote p {
+    color: var(--color-ink);
+  }
+  .prose-hexora pre {
+    overflow-x: auto;
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1.25em 1.5em;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .prose-hexora pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  .prose-hexora code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+}
+
+/* Apparition au défilement : uniquement si JavaScript est actif (classe "js" posée dans le <head>),
+   pour que le contenu reste visible des robots et des navigateurs sans JS. */
+@layer components {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+    transition:
+      opacity 800ms var(--ease-hexora),
+      transform 900ms var(--ease-hexora),
+      filter 800ms var(--ease-hexora);
+  }
+  .js [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  /* Les visuels se posent : léger dézoom pendant l'apparition (la propriété `scale` du survol reste libre) */
+  .js [data-reveal] img {
+    transform: scale(1.06);
+    transition: transform 1400ms var(--ease-hexora);
+  }
+  .js [data-reveal][data-revealed] img {
+    transform: none;
+  }
+}
+
+/* Animations pilotées par le défilement (CSS seul, sur le compositeur) : navigateurs compatibles, mouvement autorisé */
+@layer components {
+  .scroll-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Barre de progression de lecture sous l'en-tête */
+      .scroll-progress {
+        display: block;
+        transform-origin: left;
+        animation: scroll-progress linear both;
+        animation-timeline: scroll(root);
+      }
+      /* Filigrane : dérive et rotation lentes pendant la traversée de l'écran */
+      .watermark {
+        animation: watermark-drift linear both;
+        animation-timeline: view();
+      }
+      /* Titre qui monte et s'éclaire en entrant dans l'écran */
+      .scroll-rise {
+        animation: scroll-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+
+  @keyframes scroll-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes watermark-drift {
+    from {
+      transform: translateY(12%) rotate(-8deg);
+    }
+    to {
+      transform: translateY(-12%) rotate(8deg);
+    }
+  }
+  @keyframes scroll-rise {
+    from {
+      opacity: 0.15;
+      transform: translateY(48px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Illustrations SVG animées */
+@layer components {
+  .ill * {
+    transform-box: fill-box;
+  }
+  .ill-grow {
+    transform-origin: bottom;
+    animation: ill-grow 1.2s var(--ease-hexora) both;
+  }
+  .ill-flow {
+    stroke-dasharray: 6 8;
+    animation: ill-flow 1.6s linear infinite;
+  }
+  .ill-float {
+    animation: ill-float 4s ease-in-out infinite;
+  }
+  .ill-pulse {
+    transform-origin: center;
+    animation: ill-pulse 2.4s ease-in-out infinite;
+  }
+  .ill-slide {
+    animation: ill-slide 6s var(--ease-hexora) infinite;
+  }
+  .ill-toast {
+    animation: ill-toast 7s var(--ease-hexora) infinite;
+  }
+  .ill-blink {
+    animation: ill-blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes ill-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes ill-flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+  @keyframes ill-float {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes ill-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(1.15);
+    }
+  }
+  @keyframes ill-slide {
+    0%,
+    15% {
+      transform: translateX(0);
+    }
+    35%,
+    65% {
+      transform: translateX(var(--slide, 90px));
+    }
+    85%,
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes ill-toast {
+    0%,
+    12% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    20%,
+    75% {
+      opacity: 1;
+      transform: none;
+    }
+    85%,
+    100% {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes ill-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* Filet qui se dessine à l'apparition (étapes de méthode) */
+@layer components {
+  .js [data-reveal] .reveal-line {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--ease-hexora) 200ms;
+  }
+  .js [data-reveal][data-revealed] .reveal-line {
+    transform: scaleX(1);
+  }
+}
+
+/* Bloc de titre surligné qui se remplit de gauche à droite à l'apparition (module Références) */
+@layer components {
+  .hx-highlight {
+    background: linear-gradient(rgb(58 58 255 / 0.28), rgb(58 58 255 / 0.28)) no-repeat 0 0 / 100% 100%;
+  }
+  .js [data-reveal] .hx-highlight {
+    background-size: 0% 100%;
+    transition: background-size 900ms var(--ease-hexora) 250ms;
+  }
+  .js [data-reveal][data-revealed] .hx-highlight {
+    background-size: 100% 100%;
+  }
+}
+
+/* Animations en pause hors écran (composant InView). Sans JavaScript, elles tournent normalement. */
+@layer components {
+  .js [data-anim="off"],
+  .js [data-anim="off"] * {
+    animation-play-state: paused !important;
+  }
+}

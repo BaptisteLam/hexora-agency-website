@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url("file:///home/user/Hexora/assets/fonts/Geist-Variable-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: GeistMono; src: url("file:///home/user/Hexora/assets/fonts/GeistMono-Variable-latin.woff2") format("woff2"); font-weight: 100 900; }
+:root { --ink:#0A0A0B; --paper:#F7F7F5; --surface:#FFFFFF; --line:#E4E4E0; --muted:#6B6B66; --cobalt:#3A3AFF; --soft:#E9E9FF; --ok:#1F7A4D; --oksoft:#E3F2EA; --warn:#A85A00; --warnsoft:#FBEFDD; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Geist, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+.mono { font-family: GeistMono, monospace; }
+.stage { width: 1600px; height: 1000px; padding: 56px; background: var(--paper); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.stage.dark { background: var(--ink); }
+.win { width: 100%; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px -30px rgba(10,10,11,.25); }
+.bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 18px; flex-shrink: 0; }
+.bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: block; }
+.bar .url { margin-left: 18px; height: 26px; flex: 0 0 360px; border-radius: 6px; background: var(--paper); font-size: 12px; color: var(--muted); display: flex; align-items: center; padding: 0 12px; }
+.app { flex: 1; display: flex; min-height: 0; }
+.side { width: 232px; border-right: 1px solid var(--line); background: #FBFBFA; padding: 22px 16px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.03em; padding: 0 8px 18px; }
+.brand b { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); display: block; position: relative; }
+.brand b::after { content: ""; position: absolute; inset: 7px; border-radius: 3px; background: var(--cobalt); }
+.nav { font-size: 14px; color: var(--muted); padding: 9px 10px; border-radius: 7px; display: flex; align-items: center; gap: 10px; }
+.nav::before { content: ""; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .8; }
+.nav.on { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--line); }
+.navlab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9a9a94; padding: 16px 10px 6px; }
+.main { flex: 1; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 26px; font-weight: 500; letter-spacing: -.035em; }
+.sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.btn { height: 36px; padding: 0 16px; border-radius: 7px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.btn.p { background: var(--cobalt); color: #fff; }
+.btn.o { border: 1px solid var(--line); background: #fff; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.kpi .l { font-size: 12px; color: var(--muted); }
+.kpi .v { font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
+.kpi .d { font-size: 12px; color: var(--ok); }
+.kpi .d.n { color: var(--warn); }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card h3 { font-size: 15px; font-weight: 500; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: center; }
+.card h3 span { font-size: 12px; color: var(--muted); font-weight: 400; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 400; color: var(--muted); font-size: 11.5px; letter-spacing: .02em; padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); }
+td { padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.ok { background: var(--oksoft); color: var(--ok); }
+.pill.co { background: var(--soft); color: #2424CC; }
+.pill.wa { background: var(--warnsoft); color: var(--warn); }
+.pill.mu { background: var(--paper); color: var(--muted); }
+.av { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center; font-weight: 500; }
+.av.c { background: var(--cobalt); }
+.av.g { background: #CFCFCA; color: var(--ink); }
+.row { display: flex; gap: 14px; min-height: 0; }
+.grow { flex: 1; }
+.search { height: 36px; width: 280px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; color: #9a9a94; display: flex; align-items: center; padding: 0 12px; }
+/* Kanban */
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 1; min-height: 0; }
+.col { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.col h4 { font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; padding: 2px 4px 4px; }
+.col h4 span { color: var(--muted); font-weight: 400; }
+.deal { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+.deal.hl { border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--soft); }
+.deal b { font-size: 13.5px; font-weight: 500; }
+.deal .m { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+/* Phone */
+.phone { width: 330px; height: 680px; border-radius: 46px; background: var(--ink); padding: 12px; box-shadow: 0 40px 90px -30px rgba(10,10,11,.45); flex-shrink: 0; }
+.screen { width: 100%; height: 100%; border-radius: 36px; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.notch { height: 34px; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; }
+.notch i { width: 96px; height: 24px; border-radius: 14px; background: var(--ink); display: block; }
+</style>
+</head>
+<body>
+
+<!-- 1. HERO : tableau de pilotage + application mobile -->
+<section class="stage" id="hero">
+  <div class="win" style="width: 1180px; height: 820px; margin-right: 260px;">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono">app.votre-entreprise.fr/pilotage</span></div>
+    <div class="app">
+      <div class="side">
+        <div class="brand"><b></b>Pilotage</div>
+        <div class="nav on">Vue d’ensemble</div><div class="nav">Commandes</div><div class="nav">Production</div><div class="nav">Clients</div><div class="nav">Stocks</div>
+        <div class="navlab">Équipe</div><div class="nav">Planning</div><div class="nav">Interventions</div><div class="nav">Rapports</div>
+      </div>
+      <div class="main">
+        <div class="top"><div><h1>Bonjour Claire</h1><p class="sub">Semaine 42 · 3 sites · données à jour il y a 2 min</p></div><div style="display:flex;gap:10px"><span class="btn o">Exporter</span><span class="btn p">+ Nouvelle commande</span></div></div>
+        <div class="kpis">
+          <div class="kpi"><span class="l">Commandes de la semaine</span><span class="v">1 284</span><span class="d">+8,2 % vs S41</span></div>
+          <div class="kpi"><span class="l">Taux de service</span><span class="v">97,4 %</span><span class="d">+1,1 pt</span></div>
+          <div class="kpi"><span class="l">Délai moyen</span><span class="v">2,1 j</span><span class="d">−0,4 j</span></div>
+          <div class="kpi"><span class="l">Alertes stock</span><span class="v">3</span><span class="d n">à traiter</span></div>
+        </div>
+        <div class="row" style="flex:1">
+          <div class="card grow">
+            <h3>Commandes par jour <span>14 derniers jours</span></h3>
+            <svg viewBox="0 0 560 210" style="width:100%;height:210px">
+              <g stroke="#E4E4E0"><line x1="0" y1="50" x2="560" y2="50"/><line x1="0" y1="110" x2="560" y2="110"/><line x1="0" y1="170" x2="560" y2="170"/></g>
+              <g fill="#0A0A0B">
+                <rect x="6" y="104" width="26" height="66" rx="4"/><rect x="46" y="88" width="26" height="82" rx="4"/><rect x="86" y="96" width="26" height="74" rx="4"/><rect x="126" y="70" width="26" height="100" rx="4"/><rect x="166" y="80" width="26" height="90" rx="4"/><rect x="206" y="128" width="26" height="42" rx="4" fill="#CFCFCA"/><rect x="246" y="140" width="26" height="30" rx="4" fill="#CFCFCA"/>
+                <rect x="286" y="84" width="26" height="86" rx="4"/><rect x="326" y="66" width="26" height="104" rx="4"/><rect x="366" y="74" width="26" height="96" rx="4"/><rect x="406" y="56" width="26" height="114" rx="4"/><rect x="446" y="40" width="26" height="130" rx="4" fill="#3A3AFF"/><rect x="486" y="122" width="26" height="48" rx="4" fill="#CFCFCA"/><rect x="526" y="134" width="26" height="36" rx="4" fill="#CFCFCA"/>
+              </g>
+              <g font-family="GeistMono" font-size="11" fill="#6B6B66"><text x="6" y="196">L</text><text x="286" y="196">L</text><text x="446" y="196" fill="#3A3AFF">Ven.</text></g>
+            </svg>
+            <table style="margin-top:6px">
+              <tr><th>Prochaines livraisons</th><th>Site</th><th>Statut</th></tr>
+              <tr><td>Cartonnerie Blanc</td><td>Lyon</td><td><span class="pill ok">Prête</span></td></tr>
+              <tr><td>Hôtel Saint-Clair</td><td>Annecy</td><td><span class="pill co">En préparation</span></td></tr>
+            </table>
+          </div>
+          <div class="card" style="width:300px">
+            <h3>Activité <span>en direct</span></h3>
+            <div style="display:flex;flex-direction:column;gap:14px;font-size:13px">
+              <div style="display:flex;gap:10px;align-items:center"><span class="av c">TM</span><span style="flex:1">Intervention validée</span><span class="sub mono" style="margin:0">09:42</span></div>
+              <div style="display:flex;gap:10px;align-items:center"><span class="av">SB</span><span style="flex:1">Commande #4821 → ERP</span><span class="sub mono" style="margin:0">09:38</span></div>
+              <div style="display:flex;gap:10px;align-items:center"><span class="av g">AL</span><span style="flex:1">Devis envoyé</span><span class="sub mono" style="margin:0">09:31</span></div>
+              <div style="display:flex;gap:10px;align-items:center"><span class="av c">JR</span><span style="flex:1">Stock bas · PX-208</span><span class="sub mono" style="margin:0">09:20</span></div>
+              <div style="display:flex;gap:10px;align-items:center"><span class="av">NP</span><span style="flex:1">Nouveau client</span><span class="sub mono" style="margin:0">09:12</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone" style="position:absolute; right: 70px; bottom: 50px;">
+    <div class="screen">
+      <div class="notch"><i></i></div>
+      <div style="padding: 10px 20px; display:flex; flex-direction:column; gap: 14px; flex:1">
+        <div><p class="sub mono" style="margin:0;font-size:11px;letter-spacing:.06em">INTERVENTION · 14:30</p><p style="font-size:21px;font-weight:500;letter-spacing:-.03em;margin-top:4px">Maintenance ligne 3</p><p class="sub">Atelier Morel · Villeurbanne</p></div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px">
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:6px;background:var(--ink);display:inline-block"></span>Contrôle sécurité</div>
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:6px;background:var(--ink);display:inline-block"></span>Remplacement filtre</div>
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:inline-block"></span>Test de mise en route</div>
+        </div>
+        <div style="height:120px;border-radius:12px;background:var(--paper);border:1px dashed #CFCFCA;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)">+ Ajouter une photo</div>
+        <div style="margin-top:auto;height:46px;border-radius:10px;background:var(--cobalt);color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center">Valider l’intervention</div>
+        <div style="height:12px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CRM : pipeline -->
+<section class="stage" id="crm">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono">crm.votre-entreprise.fr/pipeline</span></div>
+    <div class="app">
+      <div class="side">
+        <div class="brand"><b></b>CRM</div>
+        <div class="nav">Accueil</div><div class="nav on">Pipeline</div><div class="nav">Comptes</div><div class="nav">Contacts</div><div class="nav">Relances</div>
+        <div class="navlab">Analyse</div><div class="nav">Prévisions</div><div class="nav">Rapports</div>
+      </div>
+      <div class="main">
+        <div class="top"><div><h1>Pipeline commercial</h1><p class="sub">42 opportunités ouvertes · équipe Grands comptes</p></div><div style="display:flex;gap:10px"><span class="search">Rechercher un compte…</span><span class="btn p">+ Opportunité</span></div></div>
+        <div class="cols">
+          <div class="col"><h4>Qualification <span>12</span></h4>
+            <div class="deal"><b>Groupe Valentin</b><span class="m">Renouvellement parc<span class="av g">AL</span></span><span class="pill mu">Relance jeudi</span></div>
+            <div class="deal"><b>Transports Rey</b><span class="m">Nouveau besoin<span class="av">SB</span></span><span class="pill mu">À qualifier</span></div>
+            <div class="deal"><b>Clinique des Lilas</b><span class="m">Extension site 2<span class="av c">TM</span></span></div>
+            <div class="deal"><b>Menuiserie Caron</b><span class="m">Premier contact<span class="av g">NP</span></span><span class="pill mu">Appel prévu</span></div>
+          </div>
+          <div class="col"><h4>Proposition <span>9</span></h4>
+            <div class="deal hl"><b>Atelier Morel</b><span class="m">Contrat maintenance<span class="av c">TM</span></span><span class="pill co">Devis envoyé</span></div>
+            <div class="deal"><b>Brasserie du Port</b><span class="m">Équipement cuisine<span class="av g">AL</span></span><span class="pill wa">Échéance 18/10</span></div>
+            <div class="deal"><b>Imprimerie Vasseur</b><span class="m">Atelier 2<span class="av">SB</span></span></div>
+            <div class="deal"><b>Domaine des Cèdres</b><span class="m">Saisonnalité<span class="av c">JR</span></span><span class="pill mu">Relance lundi</span></div>
+          </div>
+          <div class="col"><h4>Négociation <span>6</span></h4>
+            <div class="deal"><b>Mécanique Duval</b><span class="m">Accord-cadre 2027<span class="av">SB</span></span><span class="pill co">RDV mardi</span></div>
+            <div class="deal"><b>Sofilog</b><span class="m">Multi-sites<span class="av c">JR</span></span></div>
+            <div class="deal"><b>Laboratoires Arnaud</b><span class="m">Contrat 3 ans<span class="av g">AL</span></span><span class="pill wa">Validation juridique</span></div>
+          </div>
+          <div class="col"><h4>Gagné <span>15</span></h4>
+            <div class="deal"><b>Cartonnerie Blanc</b><span class="m">Signé le 09/10<span class="av g">NP</span></span><span class="pill ok">Commande créée</span></div>
+            <div class="deal"><b>Hôtel Saint-Clair</b><span class="m">Signé le 07/10<span class="av">SB</span></span><span class="pill ok">Commande créée</span></div>
+            <div class="deal"><b>Garage Fontaine</b><span class="m">Signé le 03/10<span class="av c">TM</span></span><span class="pill ok">Commande créée</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ERP : stocks -->
+<section class="stage" id="erp">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono">erp.votre-entreprise.fr/stocks</span></div>
+    <div class="app">
+      <div class="side">
+        <div class="brand"><b></b>Back-office</div>
+        <div class="nav">Tableau de bord</div><div class="nav">Achats</div><div class="nav on">Stocks</div><div class="nav">Production</div><div class="nav">Facturation</div>
+        <div class="navlab">Entrepôts</div><div class="nav">Lyon</div><div class="nav">Grenoble</div><div class="nav">Annecy</div>
+      </div>
+      <div class="main">
+        <div class="top"><div><h1>Stocks · tous entrepôts</h1><p class="sub">2 418 références · inventaire tournant à jour</p></div><div style="display:flex;gap:10px"><span class="btn o">Inventaire</span><span class="btn p">+ Réapprovisionner</span></div></div>
+        <div class="kpis">
+          <div class="kpi"><span class="l">Références actives</span><span class="v">2 418</span><span class="d">+36 ce mois</span></div>
+          <div class="kpi"><span class="l">Rotation moyenne</span><span class="v">18 j</span><span class="d">−2 j</span></div>
+          <div class="kpi"><span class="l">Sous le seuil</span><span class="v">7</span><span class="d n">réappro. suggéré</span></div>
+          <div class="kpi"><span class="l">Précision inventaire</span><span class="v">99,2 %</span><span class="d">+0,6 pt</span></div>
+        </div>
+        <div class="card" style="flex:1">
+          <h3>Mouvements récents <span>mise à jour en temps réel</span></h3>
+          <table>
+            <tr><th>Référence</th><th>Désignation</th><th>Entrepôt</th><th>Stock</th><th>Seuil</th><th>Statut</th></tr>
+            <tr><td class="mono">PX-208</td><td>Filtre hydraulique 40 µm</td><td>Lyon</td><td>12</td><td>40</td><td><span class="pill wa">Sous le seuil</span></td></tr>
+            <tr><td class="mono">MT-114</td><td>Moteur brushless 1,2 kW</td><td>Grenoble</td><td>86</td><td>30</td><td><span class="pill ok">Disponible</span></td></tr>
+            <tr><td class="mono">CB-332</td><td>Câble blindé 4G2,5 (m)</td><td>Lyon</td><td>1 240</td><td>500</td><td><span class="pill ok">Disponible</span></td></tr>
+            <tr><td class="mono">VN-019</td><td>Vanne papillon DN80</td><td>Annecy</td><td>24</td><td>20</td><td><span class="pill co">Commande en cours</span></td></tr>
+            <tr><td class="mono">JT-560</td><td>Kit joints toriques</td><td>Grenoble</td><td>310</td><td>150</td><td><span class="pill ok">Disponible</span></td></tr>
+            <tr><td class="mono">CP-871</td><td>Capteur de pression 0–10 bar</td><td>Lyon</td><td>9</td><td>15</td><td><span class="pill wa">Sous le seuil</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Intranet -->
+<section class="stage" id="intranet">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono">intranet.votre-entreprise.fr</span></div>
+    <div class="app">
+      <div class="main" style="padding: 32px 44px">
+        <div class="top"><div style="display:flex;align-items:center;gap:12px"><span class="brand" style="padding:0"><b></b>Intranet</span></div><div style="display:flex;gap:12px;align-items:center"><span class="search">Rechercher une personne, un document…</span><span class="av c">CL</span></div></div>
+        <div><h1 style="font-size:34px">Bonjour Claire, bonne semaine.</h1><p class="sub" style="font-size:14px">3 demandes à valider · 2 nouvelles procédures publiées</p></div>
+        <div class="row" style="flex:1">
+          <div style="flex:1.4;display:flex;flex-direction:column;gap:14px">
+            <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)"><span class="mono" style="font-size:11px;letter-spacing:.08em;color:#8A8AFF">ACTUALITÉ · GROUPE</span><p style="font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.15">Le site d’Annecy rejoint le réseau : bienvenue aux 42 nouveaux collègues</p><p style="font-size:13px;color:#A8A8A2">Publié par la Direction · il y a 2 h</p></div>
+            <div class="card"><h3>Mes applications</h3>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+                <div style="border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:10px"><span style="width:28px;height:28px;border-radius:8px;background:var(--soft)"></span>Congés</div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:10px"><span style="width:28px;height:28px;border-radius:8px;background:var(--ink)"></span>Notes de frais</div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:10px"><span style="width:28px;height:28px;border-radius:8px;background:var(--cobalt)"></span>CRM</div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:10px"><span style="width:28px;height:28px;border-radius:8px;background:var(--paper);border:1px solid var(--line)"></span>Planning</div>
+              </div>
+            </div>
+            <div class="card" style="flex:1"><h3>Agenda de la semaine <span>Groupe</span></h3>
+              <table>
+                <tr><td class="mono" style="width:110px">Mar. 14</td><td>Comité de direction</td><td><span class="pill mu">Siège</span></td></tr>
+                <tr><td class="mono">Jeu. 16</td><td>Formation sécurité · nouveaux arrivants</td><td><span class="pill co">Annecy</span></td></tr>
+                <tr><td class="mono">Ven. 17</td><td>Inventaire tournant</td><td><span class="pill mu">Lyon</span></td></tr>
+              </table>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+            <div class="card"><h3>À valider <span>3</span></h3>
+              <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+                <div style="display:flex;gap:10px;align-items:center"><span class="av">TM</span><span style="flex:1">Congés · 4 au 8 nov.</span><span class="btn o" style="height:28px">Voir</span></div>
+                <div style="display:flex;gap:10px;align-items:center"><span class="av g">AL</span><span style="flex:1">Achat matériel atelier</span><span class="btn o" style="height:28px">Voir</span></div>
+                <div style="display:flex;gap:10px;align-items:center"><span class="av c">JR</span><span style="flex:1">Accès extranet partenaire</span><span class="btn o" style="height:28px">Voir</span></div>
+              </div>
+            </div>
+            <div class="card"><h3>Documents récents</h3>
+              <div style="display:flex;flex-direction:column;gap:11px;font-size:13px">
+                <div style="display:flex;justify-content:space-between"><span>Procédure qualité v4.pdf</span><span class="pill mu">Qualité</span></div>
+                <div style="display:flex;justify-content:space-between"><span>Charte sécurité site.pdf</span><span class="pill mu">HSE</span></div>
+                <div style="display:flex;justify-content:space-between"><span>Plan de formation 2027.xlsx</span><span class="pill mu">RH</span></div>
+              </div>
+            </div>
+            <div class="card" style="flex:1"><h3>Nouveaux arrivants <span>cette semaine</span></h3>
+              <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+                <div style="display:flex;gap:10px;align-items:center"><span class="av c">LG</span><span style="flex:1">Léa Garnier · Qualité</span><span class="sub" style="margin:0">Annecy</span></div>
+                <div style="display:flex;gap:10px;align-items:center"><span class="av">KD</span><span style="flex:1">Karim Diallo · Logistique</span><span class="sub" style="margin:0">Lyon</span></div>
+                <div style="display:flex;gap:10px;align-items:center"><span class="av g">EM</span><span style="flex:1">Emma Moreau · Commercial</span><span class="sub" style="margin:0">Siège</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SaaS : espace client et utilisateurs -->
+<section class="stage" id="saas">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono">app.votre-saas.fr/organisation</span></div>
+    <div class="app">
+      <div class="side">
+        <div class="brand"><b></b>Votre SaaS</div>
+        <div class="nav">Tableau de bord</div><div class="nav">Projets</div><div class="nav">Rapports</div>
+        <div class="navlab">Organisation</div><div class="nav on">Utilisateurs & rôles</div><div class="nav">Sécurité · SSO</div><div class="nav">Intégrations</div><div class="nav">Journal d’audit</div>
+      </div>
+      <div class="main">
+        <div class="top"><div><h1>Utilisateurs & rôles</h1><p class="sub">Organisation Groupe Valentin · 64 membres · SSO activé</p></div><div style="display:flex;gap:10px"><span class="btn o">Importer</span><span class="btn p">+ Inviter</span></div></div>
+        <div class="row">
+          <div class="card grow"><h3>Utilisation <span>30 derniers jours</span></h3>
+            <svg viewBox="0 0 600 140" style="width:100%;height:140px">
+              <g stroke="#E4E4E0"><line x1="0" y1="35" x2="600" y2="35"/><line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="125" x2="600" y2="125"/></g>
+              <path d="M0 110 C40 104 60 96 100 98 S170 80 210 84 S280 64 320 60 S400 66 440 48 S520 34 600 24" fill="none" stroke="#3A3AFF" stroke-width="3"/>
+              <path d="M0 110 C40 104 60 96 100 98 S170 80 210 84 S280 64 320 60 S400 66 440 48 S520 34 600 24 V125 H0Z" fill="#E9E9FF" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="card" style="width:300px"><h3>Rôles</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+              <div style="display:flex;justify-content:space-between"><span>Administrateurs</span><b style="font-weight:500">4</b></div>
+              <div style="display:flex;justify-content:space-between"><span>Responsables</span><b style="font-weight:500">12</b></div>
+              <div style="display:flex;justify-content:space-between"><span>Contributeurs</span><b style="font-weight:500">39</b></div>
+              <div style="display:flex;justify-content:space-between"><span>Lecture seule</span><b style="font-weight:500">9</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="flex:1">
+          <table>
+            <tr><th>Membre</th><th>Rôle</th><th>Équipe</th><th>Dernière connexion</th><th>Statut</th></tr>
+            <tr><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="av c">CL</span>Claire Lemaire</span></td><td>Administratrice</td><td>Direction</td><td>À l’instant</td><td><span class="pill ok">Actif</span></td></tr>
+            <tr><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="av">TM</span>Thomas Martin</span></td><td>Responsable</td><td>Exploitation</td><td>Il y a 12 min</td><td><span class="pill ok">Actif</span></td></tr>
+            <tr><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="av g">AL</span>Amélie Leroy</span></td><td>Contributrice</td><td>Commercial</td><td>Hier</td><td><span class="pill ok">Actif</span></td></tr>
+            <tr><td><span style="display:inline-flex;gap:10px;align-items:center"><span class="av">SB</span>Samir Benali</span></td><td>Contributeur</td><td>Logistique</td><td>—</td><td><span class="pill co">Invitation envoyée</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Intégrations : supervision des flux -->
+<section class="stage" id="api">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono">hub.votre-entreprise.fr/flux</span></div>
+    <div class="app">
+      <div class="main">
+        <div class="top"><div><h1>Supervision des flux</h1><p class="sub">6 connecteurs actifs · 18 412 échanges aujourd’hui · 0 erreur bloquante</p></div><span class="pill ok" style="height:30px;font-size:13px">Tous les services opérationnels</span></div>
+        <div class="card" style="padding:26px">
+          <svg viewBox="0 0 1300 250" style="width:100%">
+            <g font-family="Geist" font-size="15" fill="#0A0A0B">
+              <g><rect x="0" y="10" width="220" height="60" rx="10" fill="#fff" stroke="#E4E4E0"/><text x="22" y="46">CRM</text><circle cx="196" cy="40" r="5" fill="#1F7A4D"/></g>
+              <g><rect x="0" y="95" width="220" height="60" rx="10" fill="#fff" stroke="#E4E4E0"/><text x="22" y="131">Boutique en ligne</text><circle cx="196" cy="125" r="5" fill="#1F7A4D"/></g>
+              <g><rect x="0" y="180" width="220" height="60" rx="10" fill="#fff" stroke="#E4E4E0"/><text x="22" y="216">Application terrain</text><circle cx="196" cy="210" r="5" fill="#1F7A4D"/></g>
+              <g><rect x="540" y="70" width="220" height="110" rx="14" fill="#0A0A0B"/><text x="566" y="118" fill="#fff" font-size="18">Hub d’intégration</text><text x="566" y="146" fill="#8A8AFF" font-family="GeistMono" font-size="12">API · webhooks · files</text></g>
+              <g><rect x="1080" y="10" width="220" height="60" rx="10" fill="#fff" stroke="#E4E4E0"/><text x="1102" y="46">ERP</text><circle cx="1276" cy="40" r="5" fill="#1F7A4D"/></g>
+              <g><rect x="1080" y="95" width="220" height="60" rx="10" fill="#fff" stroke="#E4E4E0"/><text x="1102" y="131">Comptabilité</text><circle cx="1276" cy="125" r="5" fill="#1F7A4D"/></g>
+              <g><rect x="1080" y="180" width="220" height="60" rx="10" fill="#fff" stroke="#E4E4E0"/><text x="1102" y="216">Entrepôt (WMS)</text><circle cx="1276" cy="210" r="5" fill="#A85A00"/></g>
+            </g>
+            <g fill="none" stroke-width="2" stroke-dasharray="6 7">
+              <path d="M220 40 C380 40 380 110 540 110" stroke="#3A3AFF"/><path d="M220 125 C380 125 380 125 540 125" stroke="#0A0A0B"/><path d="M220 210 C380 210 380 140 540 140" stroke="#0A0A0B"/>
+              <path d="M760 110 C920 110 920 40 1080 40" stroke="#3A3AFF"/><path d="M760 125 C920 125 920 125 1080 125" stroke="#0A0A0B"/><path d="M760 140 C920 140 920 210 1080 210" stroke="#A85A00"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card" style="flex:1">
+          <h3>Journal des échanges <span>temps réel</span></h3>
+          <table>
+            <tr><th>Heure</th><th>Flux</th><th>Objet</th><th>Durée</th><th>Statut</th></tr>
+            <tr><td class="mono">09:42:18</td><td>CRM → ERP</td><td>Commande #4821</td><td class="mono">184 ms</td><td><span class="pill ok">Synchronisé</span></td></tr>
+            <tr><td class="mono">09:42:05</td><td>Boutique → ERP</td><td>Commande web #10 233</td><td class="mono">201 ms</td><td><span class="pill ok">Synchronisé</span></td></tr>
+            <tr><td class="mono">09:41:52</td><td>ERP → WMS</td><td>Préparation PX-208</td><td class="mono">—</td><td><span class="pill wa">Nouvel essai dans 30 s</span></td></tr>
+            <tr><td class="mono">09:41:37</td><td>ERP → Comptabilité</td><td>Facture F-2026-1188</td><td class="mono">156 ms</td><td><span class="pill ok">Synchronisé</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Application terrain : deux téléphones -->
+<section class="stage dark" id="mobile">
+  <div style="display:flex;gap:90px;align-items:center;justify-content:center">
+    <div class="phone" style="transform: translateY(30px)">
+      <div class="screen"><div class="notch"><i></i></div>
+        <div style="padding:10px 20px;display:flex;flex-direction:column;gap:12px">
+          <p style="font-size:21px;font-weight:500;letter-spacing:-.03em">Mes interventions</p>
+          <p class="sub" style="margin:0">Mardi 14 octobre · 4 prévues</p>
+          <div class="deal hl"><b>08:30 · Atelier Morel</b><span class="m">Maintenance ligne 3<span class="pill ok">Terminée</span></span></div>
+          <div class="deal"><b>11:00 · Clinique des Lilas</b><span class="m">Contrôle annuel<span class="pill co">En route</span></span></div>
+          <div class="deal"><b>14:30 · Sofilog</b><span class="m">Dépannage<span class="pill mu">À venir</span></span></div>
+          <div class="deal"><b>16:00 · Hôtel Saint-Clair</b><span class="m">Installation<span class="pill mu">À venir</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone" style="transform: translateY(-30px)">
+      <div class="screen"><div class="notch"><i></i></div>
+        <div style="padding:10px 20px;display:flex;flex-direction:column;gap:14px;flex:1">
+          <p style="font-size:21px;font-weight:500;letter-spacing:-.03em">Rapport d’intervention</p>
+          <div style="display:flex;flex-direction:column;gap:6px"><span class="sub" style="margin:0">Temps passé</span><div style="height:42px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:14px">1 h 45</div></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><span class="sub" style="margin:0">Pièces utilisées</span><div style="height:42px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:14px">PX-208 × 2</div></div>
+          <div style="height:96px;border-radius:10px;background:var(--paper);display:flex;align-items:center;justify-content:center"><svg width="120" height="40" viewBox="0 0 120 40"><path d="M4 30 C20 4 30 36 46 18 S70 6 84 24 S108 30 116 10" fill="none" stroke="#0A0A0B" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <div style="margin-top:auto;height:46px;border-radius:10px;background:var(--cobalt);color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center">Envoyer au bureau</div>
+          <div style="height:10px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. HERO mobile (portrait) -->
+<section class="stage" id="hero-m" style="width:900px;height:1100px;padding:48px;display:block">
+  <div class="win" style="width:760px;height:860px">
+    <div class="bar"><i></i><i></i><i></i><span class="url mono" style="flex-basis:300px">app.votre-entreprise.fr</span></div>
+    <div class="main">
+      <div><h1>Bonjour Claire</h1><p class="sub">Semaine 42 · 3 sites · à jour il y a 2 min</p></div>
+      <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+        <div class="kpi"><span class="l">Commandes</span><span class="v">1 284</span><span class="d">+8,2 %</span></div>
+        <div class="kpi"><span class="l">Taux de service</span><span class="v">97,4 %</span><span class="d">+1,1 pt</span></div>
+        <div class="kpi"><span class="l">Délai moyen</span><span class="v">2,1 j</span><span class="d">−0,4 j</span></div>
+        <div class="kpi"><span class="l">Alertes stock</span><span class="v">3</span><span class="d n">à traiter</span></div>
+      </div>
+      <div class="card"><h3>Commandes par jour <span>14 j</span></h3>
+        <svg viewBox="0 0 560 170" style="width:100%;height:170px"><g fill="#0A0A0B"><rect x="6" y="84" width="26" height="66" rx="4"/><rect x="46" y="68" width="26" height="82" rx="4"/><rect x="86" y="76" width="26" height="74" rx="4"/><rect x="126" y="50" width="26" height="100" rx="4"/><rect x="166" y="60" width="26" height="90" rx="4"/><rect x="206" y="108" width="26" height="42" rx="4" fill="#CFCFCA"/><rect x="246" y="120" width="26" height="30" rx="4" fill="#CFCFCA"/><rect x="286" y="64" width="26" height="86" rx="4"/><rect x="326" y="46" width="26" height="104" rx="4"/><rect x="366" y="54" width="26" height="96" rx="4"/><rect x="406" y="36" width="26" height="114" rx="4"/><rect x="446" y="20" width="26" height="130" rx="4" fill="#3A3AFF"/><rect x="486" y="102" width="26" height="48" rx="4" fill="#CFCFCA"/><rect x="526" y="114" width="26" height="36" rx="4" fill="#CFCFCA"/></g></svg>
+      </div>
+    </div>
+  </div>
+  <div class="phone" style="position:absolute;right:48px;bottom:40px;transform:scale(.92);transform-origin:bottom right">
+    <div class="screen"><div class="notch"><i></i></div>
+      <div style="padding:10px 20px;display:flex;flex-direction:column;gap:14px;flex:1">
+        <div><p class="sub mono" style="margin:0;font-size:11px;letter-spacing:.06em">INTERVENTION · 14:30</p><p style="font-size:21px;font-weight:500;letter-spacing:-.03em;margin-top:4px">Maintenance ligne 3</p><p class="sub">Atelier Morel · Villeurbanne</p></div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px">
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:6px;background:var(--ink);display:inline-block"></span>Contrôle sécurité</div>
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:6px;background:var(--ink);display:inline-block"></span>Remplacement filtre</div>
+          <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:inline-block"></span>Test de mise en route</div>
+        </div>
+        <div style="margin-top:auto;height:46px;border-radius:10px;background:var(--cobalt);color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center">Valider l’intervention</div>
+        <div style="height:12px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

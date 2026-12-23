@@ -1,0 +1,21 @@
+# Déploiement Netlify — Next.js est pris en charge automatiquement (adaptateur OpenNext).
+# Les variables d'environnement (voir .env.example) se règlent dans l'interface Netlify, pas ici.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Domaine définitif : https://www.hexora.agency (domaine principal à régler dans Netlify > Domain management).
+# L'ancienne adresse Netlify redirige vers le vrai domaine, pour qu'un seul domaine soit indexé.
+# Les deploy previews (deploy-preview-N--hexora-agence-web.netlify.app) ne sont pas concernées.
+[[redirects]]
+  from = "https://hexora-agence-web.netlify.app/*"
+  to = "https://www.hexora.agency/:splat"
+  status = 301
+  force = true
+
+# Signale les pages nouvelles ou modifiées à IndexNow après chaque déploiement de production.
+[[plugins]]
+  package = "./netlify/plugins/indexnow"

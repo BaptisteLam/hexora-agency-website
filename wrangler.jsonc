@@ -1,0 +1,14 @@
+// Déploiement Cloudflare Workers (adaptateur OpenNext). Netlify reste configuré par netlify.toml.
+// Étapes côté compte et DNS : voir cloudflare/README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hexora",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Optimisation des images (remplace celle de Netlify).
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "hexora" }],
+  "observability": { "enabled": true }
+}
